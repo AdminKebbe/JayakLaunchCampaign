@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jayak Al Safa Launch Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: sticky contents rail beside one reading column; collapses to a top chip bar on narrow screens. Logical properties so the same rules serve Arabic (RTL) and English (LTR). */
+:root{
+  --bg:#f6f8f6;
+  --surface:#ffffff;
+  --ink:#16251f;
+  --muted:#5b6b64;
+  --line:#dde5e0;
+  --accent:#0f6b4f;
+  --accent-soft:#e3f1ea;
+  --highlight:#e8a317;
+  --font-display:"Readex Pro","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1714; --surface:#16211d; --ink:#e7efea; --muted:#9db0a7; --line:#28372f;
+    --accent:#4fc196; --accent-soft:#1b3329; --highlight:#f0b93f; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1714; --surface:#16211d; --ink:#e7efea; --muted:#9db0a7; --line:#28372f;
+  --accent:#4fc196; --accent-soft:#1b3329; --highlight:#f0b93f; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.7}
+h1,h2,h3{font-family:var(--font-display);line-height:1.3;text-wrap:balance;margin:0;font-weight:700}
+h1{font-size:clamp(1.9rem,4.2vw,2.7rem)}
+h2{font-size:1.55rem}
+h3{font-size:1.12rem}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--highlight);outline-offset:3px;border-radius:6px}
+.num{font-variant-numeric:tabular-nums}
+
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1180px;margin:0 auto;padding:32px 24px 80px}
+
+nav.toc{position:sticky;top:24px;align-self:start;display:grid;gap:14px}
+.lang-switch{justify-self:start;font:600 .95rem var(--font-body);color:var(--accent);background:var(--surface);border:1.5px solid var(--accent);border-radius:99px;padding:6px 16px;cursor:pointer}
+.lang-switch:hover{background:var(--accent);color:#fff}
+.toc-label{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.toc a{display:flex;gap:10px;align-items:baseline;padding:8px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:600;border-inline-start:3px solid transparent}
+.toc a span{font-variant-numeric:tabular-nums;font-size:.85rem;opacity:.7}
+.toc a:hover{background:var(--accent-soft);color:var(--ink)}
+.toc a.active{background:var(--accent-soft);color:var(--accent);border-inline-start-color:var(--accent)}
+.toc-meta{padding-top:16px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.toc-meta strong{color:var(--ink);display:block}
+
+main{display:grid;gap:56px;min-width:0}
+
+.cover{display:grid;gap:18px}
+.eyebrow{font-size:.9rem;font-weight:700;color:var(--accent)}
+.lede{font-size:1.18rem;color:var(--muted);max-width:60ch}
+.byline{font-size:.95rem;color:var(--muted)}
+.byline b{color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:8px 0 0}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.fact dt{font-size:.82rem;color:var(--muted);font-weight:600}
+.fact dd{margin:2px 0 0;font-family:var(--font-display);font-weight:700;font-size:1.15rem}
+
+section{display:grid;gap:18px;scroll-margin-top:24px}
+.sec-head{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px}
+.sec-num{font-family:var(--font-display);font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.prose{max-width:68ch;display:grid;gap:14px}
+
+.split{display:grid;gap:10px}
+.split-bar{display:flex;height:44px;border-radius:10px;overflow:hidden;font-weight:700;font-size:.95rem}
+.split-bar div{display:flex;align-items:center;padding:0 14px;white-space:nowrap}
+.split-b2c{flex:75;background:var(--accent);color:#fff}
+.split-b2b{flex:25;background:var(--highlight);color:#2a1d00}
+.split-legend{display:grid;grid-template-columns:3fr 1fr;gap:12px;font-size:.95rem;color:var(--muted)}
+
+.callout{background:var(--accent-soft);border-inline-start:4px solid var(--accent);padding:14px 18px;border-start-end-radius:10px;border-end-end-radius:10px;font-size:1.12rem;font-weight:600}
+
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pillar{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:12px;align-content:start}
+.pillar .tag{justify-self:start;font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.pillar .tag.b2b{background:color-mix(in srgb,var(--highlight) 22%,transparent);color:var(--ink)}
+.pillar ul{margin:0;padding-inline-start:18px;display:grid;gap:8px;font-size:.97rem}
+.pillar li b{display:block}
+
+.timeline{display:grid;border-inline-start:2px solid var(--line);margin-inline-start:8px}
+.phase{position:relative;padding-inline-start:28px;padding-bottom:26px;display:grid;gap:4px}
+.phase:last-child{padding-bottom:0}
+.phase::before{content:"";position:absolute;inset-inline-start:-8px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+.phase .when{font-size:.88rem;font-weight:700;color:var(--accent)}
+.phase p{color:var(--muted);max-width:66ch}
+.phase .out{font-size:.95rem}
+.phase .out b{color:var(--accent)}
+
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.metric{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.metric h3{margin-bottom:10px}
+.metric ul{margin:0;padding-inline-start:18px;display:grid;gap:6px;font-size:.97rem}
+.note{color:var(--muted);font-size:.95rem;max-width:68ch}
+
+.packages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pkg{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:10px;position:relative}
+.pkg.rec{border:2px solid var(--accent)}
+.pkg .badge{position:absolute;top:-13px;inset-inline-end:20px;background:var(--accent);color:#fff;font-size:.8rem;font-weight:700;padding:3px 12px;border-radius:99px}
+.pkg .price{font-family:var(--font-display);font-size:2.1rem;font-weight:700;font-variant-numeric:tabular-nums}
+.pkg .price small{font-size:1rem;color:var(--muted);font-weight:600}
+.pkg .breakdown{display:grid;grid-template-columns:1fr auto;gap:4px 16px;font-size:.95rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.pkg .breakdown span:nth-child(even){text-align:end;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+
+.table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.96rem}
+th,td{text-align:start;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child th,tr:last-child td{border-bottom:0}
+thead th{font-family:var(--font-display);font-size:1rem;background:var(--accent-soft)}
+tbody th{font-weight:600;color:var(--muted);width:34%}
+td.hl{font-weight:700}
+
+.extras,.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;gap:8px;align-content:start}
+.list-clean{margin:0;padding-inline-start:20px;display:grid;gap:8px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}
+.steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center}
+.steps b{display:block}
+
+footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:20px}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:24px;padding:0 16px 56px}
+  nav.toc{min-width:0}
+  main{gap:44px}
+  nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -16px;padding:10px 16px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center}
+  .toc-label,.toc-meta{display:none}
+  .lang-switch{flex:none;padding:5px 12px;font-size:.88rem}
+  .toc ol{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none;min-width:0}
+  .toc a{white-space:nowrap;border-inline-start:0;padding:5px 12px;border:1px solid var(--line);border-radius:99px;font-size:.9rem}
+  .toc a.active{border-color:var(--accent)}
+  section{scroll-margin-top:70px}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pillars,.metrics{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  h2{font-size:1.3rem}
+  .lede{font-size:1.05rem}
+  .fact{padding:12px}
+  .fact dd{font-size:1.02rem}
+  .pillar,.metric,.box{padding:16px}
+  .pkg{padding:20px 18px}
+  .pkg .price{font-size:1.75rem}
+  .packages,.extras,.two-col{grid-template-columns:1fr}
+  /* comparison table becomes one card per row */
+  .table-wrap{background:none;border:0;overflow:visible}
+  table,tbody,tr,th,td{display:block;min-width:0;width:auto}
+  table{min-width:0}
+  thead{display:none}
+  tbody{display:grid;gap:10px}
+  tbody tr{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px}
+  tbody th{width:auto;padding:0 0 4px;border-bottom:1px solid var(--line);color:var(--ink)}
+  tbody td{padding:0;border:0;display:grid;grid-template-columns:96px 1fr;gap:8px}
+  tbody td::before{content:attr(data-label);color:var(--muted);font-weight:600;font-size:.88rem}
+  tr:last-child th{border-bottom:1px solid var(--line)}
+  .split-legend{grid-template-columns:1fr}
+  .split-bar div{font-size:.85rem;padding:0 10px}
+}
+
+.kicker{display:grid;gap:10px}
+.summary-list{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:k}
+.summary-list li{counter-increment:k;display:grid;grid-template-columns:34px 1fr;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.summary-list li::before{content:counter(k);width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:.9rem}
+.summary-list b{display:block}
+.warn{background:color-mix(in srgb,var(--highlight) 16%,var(--surface));border-inline-start:4px solid var(--highlight);padding:14px 18px;border-start-end-radius:10px;border-end-end-radius:10px}
+.warn b{display:block;margin-bottom:4px}
+.teaser{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:10px;align-content:start}
+.tcard .n{font-family:var(--font-display);font-weight:700;color:var(--accent);font-size:.9rem}
+.tcard .ar{font-size:1.15rem;font-weight:600;direction:rtl;text-align:right;background:var(--accent-soft);border-radius:10px;padding:10px 12px;line-height:1.6}
+.tcard .en{color:var(--muted);font-style:italic}
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.zone{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:8px;align-content:start;position:relative}
+.zone .zl{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--accent);line-height:1}
+.zone .order{font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.phases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:p}
+.phases li{counter-increment:p;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:14px;display:grid;gap:6px;align-content:start;font-size:.95rem}
+.phases li::before{content:attr(data-label);font-size:.78rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.phases b{font-family:var(--font-display)}
+.stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .v{font-family:var(--font-display);font-weight:700;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.stat .l{font-size:.88rem;color:var(--muted)}
+.src{font-size:.82rem;color:var(--muted)}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.pill.opt{background:color-mix(in srgb,var(--muted) 15%,transparent);color:var(--muted)}
+.pill.rec{background:color-mix(in srgb,var(--highlight) 22%,transparent);color:var(--ink)}
+.h3{font-family:var(--font-display);font-size:1.12rem;font-weight:700;margin-top:6px}
+@media (max-width:900px){
+  .phases{grid-template-columns:1fr 1fr}
+  .zones{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .phases,.stat-row{grid-template-columns:1fr}
+  tbody td{grid-template-columns:110px 1fr}
+}
+
+[dir="rtl"] .tcard .en{direction:ltr;text-align:left}
+
+</style>
+</head>
+<body>
+<div class="lang-view" id="view-ar" lang="ar" dir="rtl"><div class="shell">
+<nav class="toc" aria-label="المحتويات"><button type="button" class="lang-switch" data-to="en" lang="en">English</button><div class="toc-label">المحتويات</div><ol>
+<li><a href="#ar-summary"><span>01</span>الملخص</a></li>
+<li><a href="#ar-research"><span>02</span>ماذا تقول الأبحاث</a></li>
+<li><a href="#ar-approach"><span>03</span>نهج الإطلاق</a></li>
+<li><a href="#ar-teasers"><span>04</span>الحملة التشويقية</a></li>
+<li><a href="#ar-platforms"><span>05</span>المنصات</a></li>
+<li><a href="#ar-printables"><span>06</span>المطبوعات</a></li>
+<li><a href="#ar-calendar"><span>07</span>جدول الإطلاق</a></li>
+<li><a href="#ar-measure"><span>08</span>القياس والمخاطر</a></li>
+<li><a href="#ar-sources"><span>09</span>المصادر</a></li>
+</ol><div class="toc-meta"><strong>Kebbe Media</strong>مقدَّم إلى جايك<br>29 نوفمبر 2026</div></nav><main>
+<header class="cover"><div class="eyebrow">دليل الإطلاق · حي الصفا، جدة</div><h1>كيف نطلق جايك في حي الصفا</h1><p class="lede">النهج والحملة التشويقية والمنصات والمطبوعات للمرحلة التجريبية، بناءً على أبحاث حول إطلاق التطبيقات المحلية والمنصات في السعودية والأنظمة البلدية.</p><p class="byline">مقدَّم من <b>Kebbe Media</b> إلى <b>جايك</b> · 29 نوفمبر 2026</p><dl class="facts"><div class="fact"><dt>الإعداد</dt><dd class="num">أول أسبوعين</dd></div><div class="fact"><dt>المرحلة التجريبية</dt><dd class="num">الأشهر 1–3</dd></div><div class="fact"><dt>مرحلة التوسع</dt><dd class="num">من الشهر الرابع</dd></div><div class="fact"><dt>رمضان (متوقع)</dt><dd class="num">8 فبراير 2027</dd></div></dl></header>
+<section id="ar-summary"><div class="sec-head"><span class="sec-num">01</span><h2>الملخص</h2></div><p class="callout">نُجهّز كل شيء أولًا، ثم نثبت نجاح النموذج في حي الصفا خلال مرحلة تجريبية مدتها 3 أشهر، ثم ننقل الدليل نفسه إلى أحياء جديدة ابتداءً من الشهر الرابع.</p><ol class="summary-list"><li><div><b>ثلاث مراحل.</b>الإعداد في أول أسبوعين، والمرحلة التجريبية في حي الصفا للأشهر 1–3، ومرحلة التوسع إلى أحياء جديدة ابتداءً من الشهر الرابع.</div></li><li><div><b>البقالات قبل الإعلانات.</b>تسجيل 8 إلى 10 بقالات في شارع أم القرى وتجربتها قبل أي ترويج مدفوع. تطبيق التوصيل المحلي لا يملك زيارات جاهزة، لذلك يُبنى كل حي محلًا بعد محل.</div></li><li><div><b>إطلاق الصفا في ثلاث مناطق.</b>خلال المرحلة التجريبية: محور شارع أم القرى أولًا، ثم الجهة الغربية، ثم الشمالية. لا تُطلق أي منطقة إلا بعد أن يعمل فيها عدد كافٍ من البقالات.</div></li><li><div><b>أسبوعان من التشويق، ثم أسبوع الإطلاق.</b>يعتمد التشويق على فكرة "الخط مشغول" والفخر المحلي ("الصفا أولًا"). ويكشف الإطلاق عن التطبيق والبقالات المألوفة ودفتر الدين.</div></li><li><div><b>رمضان في الشهر الثالث من المرحلة التجريبية.</b>يُتوقع أن يبدأ نحو 8 فبراير 2027. يبلغ إنفاق البقالة ذروته في الأسبوع الذي يسبقه، لذا يجب أن تعمل التجربة بسلاسة بحلول أواخر يناير.</div></li><li><div><b>المطبوعات داخل البقالات فقط.</b>تمنع البلديات توزيع المنشورات على الأبواب وزجاج السيارات. حوامل QR على الكاونتر وأوراق داخل الأكياس وملصقات داخل المحل هي الطرق الآمنة.</div></li><li><div><b>المنصات.</b>تُنشأ جميع الحسابات في مرحلة الإعداد. خلال المرحلة التجريبية تدير Kebbe Media حساب إنستغرام والحملات الإعلانية، وتُنشأ حسابات سناب شات وتيك توك لحجز الأسماء. وصفحة تحميل واحدة تفتحها كل رموز QR.</div></li></ol></section>
+<section id="ar-research"><div class="sec-head"><span class="sec-num">02</span><h2>ماذا تقول الأبحاث</h2></div><div class="h3">التطبيقات المحلية تنمو حيًّا بعد حي</div><ul class="list-clean prose"><li>التطبيق الذي يعتمد على المحلات المحلية يبدأ من الصفر. ليس لديه مستخدمون جاهزون، فيُبنى الطلب حيًّا بعد حي، وقد ركّز الناجحون أولًا على التغطية وموثوقية الخدمة قبل الإنفاق الكبير على التسويق <span class="src">(Sacra)</span>.</li><li>انطلقت Nextdoor بتحقيق انتشار كامل في حي واحد، واستقطاب قادة محليين بشكل شخصي، والوصول إلى كتلة حرجة قبل التوسع <span class="src">(Alexander Jarvis)</span>.</li><li>يستغرق الإطلاق المحدود لخدمة توصيل بقالة محلية عادةً من 6 إلى 12 أسبوعًا، وتسجيل المحلات هو ما يبطئه <span class="src">(Financial Models Lab)</span>.</li></ul><div class="h3">البقالات تقدّم أصلًا ما يحوّله جايك إلى خدمة رقمية</div><ul class="list-clean prose"><li>صمدت البقالات (أقل من 100 م² حسب الاشتراطات) أمام السوبرماركت جزئيًا لأنها تتيح الشراء بالآجل والتوصيل المجاني <span class="src">(الاقتصادية)</span>.</li><li>فتح حساب لدى بقالة الحي وتسديده عند نزول الراتب عادة قديمة لدى كثير من الأسر <span class="src">(Arab News)</span>.</li><li>يؤكد موقع جايك وصفحاته في المتاجر وجود ميزة "دفتر الدين" للعملاء المعتمدين. هي امتداد لعادة قائمة، لا عادة جديدة على الناس تعلّمها.</li></ul><div class="h3">المنصات الأوسع وصولًا في السعودية</div><div class="table-wrap"><table><thead><tr><th scope="col">المنصة</th><th scope="col">الوصول الإعلاني</th><th scope="col">نسبة السكان</th></tr></thead><tbody><tr><th scope="row">يوتيوب</th><td data-label="الوصول الإعلاني">27.6 مليون</td><td data-label="نسبة السكان">78%</td></tr><tr><th scope="row">سناب شات</th><td data-label="الوصول الإعلاني">26.6 مليون</td><td data-label="نسبة السكان">75%</td></tr><tr><th scope="row">إنستغرام</th><td data-label="الوصول الإعلاني">18.3 مليون</td><td data-label="نسبة السكان">52%</td></tr><tr><th scope="row">فيسبوك</th><td data-label="الوصول الإعلاني">17.6 مليون</td><td data-label="نسبة السكان">50%</td></tr><tr><th scope="row">X</th><td data-label="الوصول الإعلاني">13.5 مليون</td><td data-label="نسبة السكان">38%</td></tr><tr><th scope="row">تيك توك</th><td data-label="الوصول الإعلاني">44.8 مليون (البالغون 18+، بطريقة قياس مختلفة)</td><td data-label="نسبة السكان">—</td></tr></tbody></table></div><p class="src">DataReportal، تقرير Digital 2027 للسعودية (أواخر 2026). يتيح سناب شات الاستهداف بنطاق دائري حول نقطة محددة، وأُطلقت ميزة "الأماكن المروّجة" على خريطة سناب لأول مرة في السعودية.</p><div class="h3">التوقيت: رمضان يقود الطلب على البقالة</div><div class="stat-row"><div class="stat"><div class="v num">8 فبراير 2027</div><div class="l">بداية رمضان المتوقعة (تقويم أم القرى؛ وفق رؤية الهلال)</div></div><div class="stat"><div class="v num">+74.9%</div><div class="l">إنفاق الأغذية والمشروبات في الأسبوع السابق لرمضان 2025 (ساما عبر Arab News)</div></div><div class="stat"><div class="v num">3×</div><div class="l">طلبات البقالة في كريم حول وقت السحور، رمضان 2026 في السعودية</div></div></div></section>
+<section id="ar-approach"><div class="sec-head"><span class="sec-num">03</span><h2>نهج الإطلاق في حي الصفا</h2></div><div class="h3">ثلاث مراحل</div><div class="table-wrap"><table><thead><tr><th scope="col">المرحلة</th><th scope="col">التوقيت</th><th scope="col">الهدف</th><th scope="col">أهم الأعمال</th></tr></thead><tbody><tr><th scope="row">الإعداد</th><td data-label="التوقيت">أول أسبوعين</td><td data-label="الهدف">تجهيز كل شيء</td><td data-label="أهم الأعمال">إنشاء جميع الحسابات وإعدادها (Google، أعمال Meta، إنستغرام، سناب شات، تيك توك)، وحساب الإعلانات والتتبع؛ إعداد حملة الصفا وأسلوب المحتوى؛ إصلاح صفحات المتاجر؛ بناء صفحة التحميل؛ بدء تسجيل بقالات المنطقة A</td></tr><tr><th scope="row">المرحلة التجريبية</th><td data-label="التوقيت">الأشهر 1–3</td><td data-label="الهدف">إثبات نجاح النموذج في حي الصفا</td><td data-label="أهم الأعمال">تهيئة البقالات، التشويق، إطلاق المنطقة A، فتح المنطقتين B وC، دفعة ما قبل رمضان؛ محتوى شهري على إنستغرام، وحملات إعلانية، وتقرير شهري</td></tr><tr><th scope="row">مرحلة التوسع</th><td data-label="التوقيت">من الشهر الرابع</td><td data-label="الهدف">نقل الدليل إلى أحياء جديدة</td><td data-label="أهم الأعمال">اختيار الحي التالي بناءً على نتائج التجربة، ثم تكرار خطوات الصفا فيه؛ ويُتفق على ميزانية الإعلانات لكل حي جديد في كل دورة تقييم</td></tr></tbody></table></div><p class="callout">لا تُطلق أي منطقة إلا بعد أن تعمل فيها 3 إلى 4 بقالات بمنتجات مكتملة وتوصيل يعمل وموظفين يعرفون كيف يستقبلون الطلبات.</p><div class="h3">ثلاث مناطق</div><p class="note">مناطق تخطيطية مبنية على تجمعات البقالات في بحث حي الصفا. المحلات المذكورة أمثلة للتواصل معها، وليست شركاء مؤكدين لجايك.</p><div class="zones"><div class="zone"><span class="order">الإطلاق الأول</span><div class="zl">A</div><b>محور شارع أم القرى</b><p class="note">منصورة مارت، زاد الوديعة، تموينات ناجية الصفا، Alsafa Grocery، الجزيرة للمواد الغذائية</p></div><div class="zone"><span class="order">الثانية</span><div class="zl">B</div><b>غرب الصفا، باتجاه طريق الأمير ماجد</b><p class="note">بقالة صقر، Safa Mini Market، خير المحروسة، Family Supermarket</p></div><div class="zone"><span class="order">الثالثة</span><div class="zl">C</div><b>شمال الصفا</b><p class="note">تموينات العائلة المركزية والمحلات القريبة</p></div></div><div class="h3">الإعداد والمرحلة التجريبية: خمس خطوات في حي الصفا</div><ol class="phases"><li data-label="الخطوة 1"><b>الإعداد (أول أسبوعين)</b>إنشاء جميع الحسابات وإعدادها، وحساب الإعلانات والتتبع. إصلاح صفحات المتاجر وبناء صفحة التحميل.</li><li data-label="الخطوة 2"><b>تهيئة البقالات</b>تسجيل محلات المنطقة A وتدريبها. طلبات تجريبية مع الأهل والأصدقاء. تصوير أصحاب المحلات والرفوف والتوصيلات الحقيقية.</li><li data-label="الخطوة 3"><b>التشويق</b>أسبوعان من المحتوى التشويقي مستهدفًا جغرافيًا لحي الصفا. بدون رابط للتطبيق بعد، أو برابط "أبلغني" فقط.</li><li data-label="الخطوة 4"><b>الإطلاق</b>الكشف عن التطبيق في المنطقة A مع عرض الطلب الأول. تبدأ حوامل QR في كل محل شريك في اليوم نفسه.</li><li data-label="الخطوة 5"><b>فتح بقية المناطق</b>فتح المنطقتين B وC مع جاهزية بقالاتهما. دفعة قوية في الأسبوعين السابقين لرمضان.</li></ol><p class="prose">في <b>مرحلة التوسع</b> تتكرر الخطوات الخمس نفسها في كل حي جديد.</p><div class="h3">أداتا نمو يُتفق عليهما مع جايك</div><ul class="list-clean prose"><li><b>عرض الطلب الأول:</b> كود قابل للتتبع، بكود مختلف لكل قناة لنعرف أيها يحقق نتائج.</li><li><b>عرض الإحالة:</b> المكافآت من نوع "أهدِ واكسب"، التي يستفيد منها الطرفان، تُشارَك أكثر من المكافآت التي تخص طرفًا واحدًا. قدرة جايك على تمويلها تعتمد على هوامش الطلبات.</li></ul></section>
+<section id="ar-teasers"><div class="sec-head"><span class="sec-num">04</span><h2>الحملة التشويقية</h2></div><p class="prose">أسبوعان قبل الإطلاق، معظمها فيديوهات عمودية قصيرة وستوري، مستهدفة جغرافيًا لحي الصفا. العربية أولًا بلهجة جداوية طبيعية، والنسخ الإنجليزية للمقيمين.</p><div class="teaser"><div class="tcard"><span class="n">الفكرة 1</span><h3>الخط المشغول</h3><p class="note">هاتف يرن ثم نغمة انشغال. قطع إلى شاشة سوداء.</p><p class="ar" lang="ar">طوط… طوط… الخط مشغول؟ قريبًا في الصفا.</p><p class="en" lang="en">Beep… beep… line busy? Coming soon to Al Safa.</p></div><div class="tcard"><span class="n">الفكرة 2</span><h3>المحل المألوف</h3><p class="note">لقطات قريبة لبقالة حقيقية في الصفا: الكاونتر، الخبز، يدا صاحب المحل. الشعار في النهاية فقط.</p><p class="ar" lang="ar">بقالتك اللي تعرفها… قريب تصير في جوالك.</p><p class="en" lang="en">The baqala you know… soon on your phone.</p></div><div class="tcard"><span class="n">الفكرة 3</span><h3>الصفا أولًا</h3><p class="note">فخر محلي بأسماء شوارع ومعالم يعرفها السكان.</p><p class="ar" lang="ar">الصفا أول حي في جدة يجرّب جايك.</p><p class="en" lang="en">Al Safa is the first neighborhood in Jeddah to try Jayak.</p></div><div class="tcard"><span class="n">الفكرة 4</span><h3>دفتر الدين</h3><p class="note">دفتر حساب مكتوب باليد يتحوّل إلى شاشة جوال.</p><p class="ar" lang="ar">دفتر البقالة… صار في جوالك.</p><p class="en" lang="en">Your baqala tab, now on your phone.</p></div><div class="tcard"><span class="n">الفكرة 5</span><h3>لحظة الإطلاق</h3><p class="note">أصحاب المحلات من الفكرة الثانية يرفعون التطبيق.</p><p class="ar" lang="ar">خلاص! اطلب من بقالة حيّك بضغطة.</p><p class="en" lang="en">It's here. Order from your neighborhood baqala in one tap.</p></div></div><ul class="list-clean prose"><li><b>الفكرة الرابعة تعتمد على جايك</b> في تأكيد أن دفتر الدين يعمل لدى البقالات التجريبية وكيف يُعتمد العملاء.</li><li><b>الفكرتان الثانية والخامسة تحتاجان موافقة أصحاب المحلات</b> على الظهور أمام الكاميرا.</li><li><b>يُنشر التشويق على إنستغرام</b> الذي تديره Kebbe Media خلال المرحلة التجريبية، مدعومًا بإعلانات مستهدفة جغرافيًا.</li><li><b>تجنّب عبارات "الأسرع" أو "الأرخص".</b> التطبيقات الكبيرة تتفوق فيها. زاويتنا هي الألفة والثقة.</li></ul></section>
+<section id="ar-platforms"><div class="sec-head"><span class="sec-num">05</span><h2>المنصات المطلوب إنشاؤها</h2></div><div class="table-wrap"><table><thead><tr><th scope="col">المنصة</th><th scope="col">الدور</th><th scope="col">المرحلة</th><th scope="col">المسؤول</th></tr></thead><tbody><tr><th scope="row">إنستغرام</th><td data-label="الدور">الحساب الرئيسي: منشورات الإطلاق، الريلز، وهايلايت لـ"طريقة الطلب" و"بقالاتنا" و"دفتر الدين"</td><td data-label="المرحلة">يُنشأ في الإعداد؛ ويُدار في المرحلة التجريبية</td><td data-label="المسؤول">Kebbe Media</td></tr><tr><th scope="row">حساب إعلانات Meta</th><td data-label="الدور">إعلانات مستهدفة جغرافيًا لحي الصفا</td><td data-label="المرحلة">يُنشأ في الإعداد؛ ويعمل في المرحلة التجريبية</td><td data-label="المسؤول">Kebbe Media</td></tr><tr><th scope="row">سناب شات</th><td data-label="الدور">يُنشأ الحساب لحجز الاسم؛ وصول قوي في السعودية لاستخدامه لاحقًا</td><td data-label="المرحلة">الإعداد</td><td data-label="المسؤول">Kebbe Media</td></tr><tr><th scope="row">تيك توك</th><td data-label="الدور">يُنشأ الحساب لحجز الاسم</td><td data-label="المرحلة">الإعداد</td><td data-label="المسؤول">Kebbe Media</td></tr><tr><th scope="row">صفحة التحميل</th><td data-label="الدور">صفحة واحدة بأزرار App Store وGoogle Play تفتحها كل رموز QR، وتتعرّف على آيفون أو أندرويد</td><td data-label="المرحلة">قبل الإطلاق</td><td data-label="المسؤول">يُتفق عليها مع جايك</td></tr><tr><th scope="row">صفحات App Store وGoogle Play</th><td data-label="الدور">إصلاحات من تدقيق العميل: تهجئة واحدة، اللغة العربية، صور حقيقية</td><td data-label="المرحلة">قبل الإطلاق</td><td data-label="المسؤول">مطوّر جايك</td></tr></tbody></table></div><div class="extras"><div class="box"><h3>أسماء الحسابات</h3><p class="note">سجّلوا الاسم نفسه على كل المنصات بعد تأكيد التهجئة الرسمية (Jayk أو Jayak أو Jayek). عدة تطبيقات أخرى تستخدم اسم "جايك"، لذلك يزداد أهمية الاسم الموحّد والروابط المباشرة.</p></div><div class="box"><h3>التتبع</h3><p class="note">استخدموا رابطًا أو كودًا منفصلًا لكل قناة ولكل حامل QR في كل بقالة شريكة، لمعرفة أي المحلات والقنوات تجلب العملاء فعلًا.</p></div></div></section>
+<section id="ar-printables"><div class="sec-head"><span class="sec-num">06</span><h2>المطبوعات</h2></div><div class="warn"><b>ما يجب تجنّبه</b>لا منشورات على الأبواب أو زجاج السيارات، ولا ملصقات على الجدران، ولا توزيع من باب إلى باب. تُغرّم البلديات صاحب الرقم المطبوع حتى 500 ريال لكل مخالفة، ويربط السكان المنشورات المعلّقة على الأبواب بخطر السرقة.</div><p class="prose">كل ما يلي يوضع داخل البقالات الشريكة أو عبرها، بموافقة صاحب المحل.</p><div class="table-wrap"><table><thead><tr><th scope="col">المطبوع</th><th scope="col">المقاس المقترح</th><th scope="col">مكانه</th><th scope="col">الهدف</th></tr></thead><tbody><tr><th scope="row">حامل QR على الكاونتر</th><td data-label="المقاس المقترح">A5، أكريليك أو كرتون</td><td data-label="مكانه">على الكاونتر بجانب الكاشير</td><td data-label="الهدف">نقطة التحميل الرئيسية؛ رمز QR متتبَّع لكل محل</td></tr><tr><th scope="row">ورقة داخل الكيس</th><td data-label="المقاس المقترح">A6 (105 × 148 مم)</td><td data-label="مكانه">داخل كل كيس يُسلَّم أو يُوصَّل</td><td data-label="الهدف">تصل إلى العملاء الحاليين في بيوتهم</td></tr><tr><th scope="row">مغناطيس ثلاجة</th><td data-label="المقاس المقترح">نحو 5 × 7 سم</td><td data-label="مكانه">داخل أكياس التوصيل</td><td data-label="الهدف">يُبقي التطبيق على ثلاجة العائلة؛ مناسب لرسالة دفتر الدين</td></tr><tr><th scope="row">بطاقات رفوف متدلية</th><td data-label="المقاس المقترح">صغيرة، بوجهين</td><td data-label="مكانه">الرفوف المزدحمة (الخبز، الماء، الألبان)</td><td data-label="الهدف">تذكير أثناء التسوق</td></tr><tr><th scope="row">ملصق داخل الزجاج</th><td data-label="المقاس المقترح">نحو 15 × 15 سم</td><td data-label="مكانه">داخل باب المحل أو واجهته</td><td data-label="الهدف">يوضح أن المحل على جايك؛ تحقّقوا من أنظمة اللوحات لأي شيء خارجي</td></tr><tr><th scope="row">شارة أو رقعة على مريول الموظف</th><td data-label="المقاس المقترح">بحجم الشارة</td><td data-label="مكانه">موظفو البقالة</td><td data-label="الهدف">تفتح حديث "تقدر تطلب هذا من جايك"</td></tr><tr><th scope="row">ورقة تعريفية لصاحب المحل</th><td data-label="المقاس المقترح">A4، صفحة واحدة</td><td data-label="مكانه">للبقالات غير المسجّلة بعد</td><td data-label="الهدف">تشرح التسجيل المجاني وطريقة استقبال الطلبات (للبقالات)</td></tr><tr><th scope="row">شهادة شراكة</th><td data-label="المقاس المقترح">A4</td><td data-label="مكانه">تُعلّق في المحلات المسجّلة</td><td data-label="الهدف">توضح أن المحل شريك لجايك</td></tr></tbody></table></div><div class="box"><h3>ملاحظات الطباعة</h3><ul class="list-clean"><li>بلغتين، والعربية أولًا.</li><li>رسالة قصيرة واحدة لكل مطبوع، مع رمز QR كبير وكود الطلب الأول بجانبه.</li><li>اسم التطبيق بالتهجئة المؤكدة فقط.</li><li>لا يُطبع رقم جوال شخصي على أي شيء.</li></ul></div></section>
+<section id="ar-calendar"><div class="sec-head"><span class="sec-num">07</span><h2>جدول الإطلاق</h2></div><p class="note">يفترض الاعتماد بحلول أوائل ديسمبر 2026. يتم الإعداد في أول أسبوعين، وتغطي المرحلة التجريبية الأشهر 1–3، وتبدأ مرحلة التوسع في الشهر الرابع. تتغير التواريخ إذا تأخر الاعتماد أو تسجيل البقالات.</p><div class="table-wrap"><table><thead><tr><th scope="col">الأسابيع</th><th scope="col">التواريخ (تقريبية)</th><th scope="col">المرحلة</th><th scope="col">أهم الأعمال</th></tr></thead><tbody><tr><th scope="row">1–2</th><td data-label="التواريخ (تقريبية)">6–19 ديسمبر</td><td data-label="المرحلة"><b>الإعداد</b></td><td data-label="أهم الأعمال">إنشاء جميع الحسابات وإعدادها، وحساب الإعلانات والتتبع؛ إعداد الحملة وأسلوب المحتوى؛ إصلاح صفحات المتاجر؛ صفحة التحميل؛ تسجيل بقالات المنطقة A وتدريبها؛ يوم التصوير؛ الطباعة</td></tr><tr><th scope="row">3–4</th><td data-label="التواريخ (تقريبية)">20 ديسمبر–2 يناير</td><td data-label="المرحلة"><b>التجريبية</b> · التشويق</td><td data-label="أهم الأعمال">الأفكار التشويقية 1–4 على إنستغرام مع إعلانات مستهدفة في حي الصفا؛ استمرار الطلبات التجريبية</td></tr><tr><th scope="row">5</th><td data-label="التواريخ (تقريبية)">3–9 يناير</td><td data-label="المرحلة"><b>التجريبية</b> · إطلاق المنطقة A</td><td data-label="أهم الأعمال">فيديو الكشف؛ عرض الطلب الأول؛ تفعيل حوامل QR وأوراق الأكياس في محلات المنطقة A</td></tr><tr><th scope="row">6–8</th><td data-label="التواريخ (تقريبية)">10–30 يناير</td><td data-label="المرحلة"><b>التجريبية</b> · المنطقتان B وC</td><td data-label="أهم الأعمال">فتح المنطقتين B وC مع جاهزية البقالات؛ قصص أصحاب المحلات؛ أول قياس لتكلفة الطلب الأول</td></tr><tr><th scope="row">8–9</th><td data-label="التواريخ (تقريبية)">24 يناير–7 فبراير</td><td data-label="المرحلة"><b>التجريبية</b> · دفعة ما قبل رمضان</td><td data-label="أهم الأعمال">أعلى إنفاق إعلاني في التجربة؛ محتوى "تجهّز لرمضان من بقالتك"</td></tr><tr><th scope="row">10–13</th><td data-label="التواريخ (تقريبية)">8 فبراير–أوائل مارس</td><td data-label="المرحلة"><b>التجريبية</b> · رمضان</td><td data-label="أهم الأعمال">لحظات الطلب وقت السحور وقبل الإفطار؛ مراجعة النتائج؛ اختيار الحي التالي</td></tr><tr><th scope="row">14 فما بعد</th><td data-label="التواريخ (تقريبية)">من أوائل مارس</td><td data-label="المرحلة"><b>التوسع</b></td><td data-label="أهم الأعمال">تكرار الخطوات الخمس في الحي التالي؛ ويُتفق على ميزانية الإعلانات في كل دورة تقييم</td></tr></tbody></table></div></section>
+<section id="ar-measure"><div class="sec-head"><span class="sec-num">08</span><h2>ما نقيسه، والمخاطر، والأسئلة المفتوحة</h2></div><div class="h3">ما نقيسه</div><div class="table-wrap"><table><thead><tr><th scope="col">المرحلة</th><th scope="col">المؤشر</th></tr></thead><tbody><tr><th scope="row">البقالات</th><td data-label="المؤشر">البقالات العاملة في كل منطقة؛ الطلبات لكل بقالة أسبوعيًا</td></tr><tr><th scope="row">العملاء</th><td data-label="المؤشر">التحميلات، والطلبات الأولى، وتكلفة الطلب الأول، حسب القناة وحسب رمز QR لكل بقالة</td></tr><tr><th scope="row">الاستمرار</th><td data-label="المؤشر">نسبة العملاء الذين يطلبون مجددًا خلال 30 يومًا</td></tr><tr><th scope="row">دفتر الدين</th><td data-label="المؤشر">العملاء المعتمدون للدين؛ نسبة الطلبات المدفوعة بالدين</td></tr></tbody></table></div><div class="h3">المخاطر</div><div class="table-wrap"><table><thead><tr><th scope="col">الخطر</th><th scope="col">الإجراء</th></tr></thead><tbody><tr><th scope="row">مشكلات في التطبيق أثناء الإطلاق (ما زال قيد الإصلاح)</th><td data-label="الإجراء">الإطلاق فقط بعد نجاح الطلبات التجريبية؛ إيقاف الإعلانات أثناء الإصلاحات</td></tr><tr><th scope="row">عدد غير كافٍ من البقالات العاملة في منطقة</th><td data-label="الإجراء">لا إعلان لأي منطقة قبل أن تعمل فيها 3–4 محلات</td></tr><tr><th scope="row">أرقام افتراضية على jayk.biz (أكثر من 500 متجر و25 مدينة)</th><td data-label="الإجراء">حذفها أو تصحيحها قبل الإطلاق</td></tr><tr><th scope="row">ثلاث تهجئات للاسم</th><td data-label="الإجراء">تأكيد تهجئة واحدة قبل الطباعة أو تسجيل الحسابات</td></tr><tr><th scope="row">وصول العملاء إلى تطبيق "جايك" آخر</th><td data-label="الإجراء">استخدام الروابط المباشرة ورموز QR دائمًا، وعدم قول "ابحثوا عنا"</td></tr><tr><th scope="row">أنظمة المنشورات والملصقات</th><td data-label="الإجراء">إبقاء المطبوعات داخل المحلات الشريكة</td></tr><tr><th scope="row">مؤثرون بلا رخصة</th><td data-label="الإجراء">التعامل فقط مع صنّاع محتوى يحملون رخصة موثوق</td></tr></tbody></table></div><div class="h3">أسئلة لجايك</div><ol class="steps"><li><div>ما التهجئة الرسمية للاسم؟</div></li><li><div>ما البقالات المسجّلة حاليًا، وأيها يعمل فعلًا؟</div></li><li><div>هل دفتر الدين مفعّل لدى البقالات التجريبية؟ من يعتمد العملاء ويحدد السقف؟</div></li><li><div>هل يستطيع جايك تمويل عرض للطلب الأول ومكافأة إحالة؟ وبأي مبلغ؟</div></li><li><div>هل تسجيل البقالات مجاني كما في البريف، أم مجاني لثلاثة أشهر كما في الموقع؟</div></li><li><div>ما الحي الذي يأتي بعد الصفا في مرحلة التوسع؟</div></li></ol></section>
+<section id="ar-sources"><div class="sec-head"><span class="sec-num">09</span><h2>المصادر</h2></div><ul class="list-clean prose" lang="en" dir="ltr"><li>DataReportal, Digital 2027: Saudi Arabia (platform ad reach, late 2026)</li><li>Sacra, interview on quick-commerce economics and local seeding</li><li>Alexander Jarvis, “Nextdoor doing things that don't scale”</li><li>Financial Models Lab, hyperlocal grocery delivery launch timeline</li><li>Al Eqtisadiah, on why baqalas survive (credit buying and free delivery)</li><li>Arab News, on families buying on credit from local grocery stores</li><li>Jayak website (jayk.biz) and app store listings</li><li>Wego, Saudi Life Guide and Makkah Live: Ramadan 2027 expected dates</li><li>Arab News (SAMA data): pre-Ramadan consumer spending</li><li>Careem: Ramadan 2026 customer trends in Saudi Arabia</li><li>Okaz and Al Mowaten: municipal ban on marketing leaflets and the SAR 500 fine</li><li>Asharq Al-Awsat, Arab News, Saudipedia, Everything PR: the Mawthooq license</li><li>Snap, MarTech: Snapchat radius targeting and Promoted Places in Saudi Arabia</li><li>Extole, Buildfire, ReferralCandy: double-sided referral programs</li><li>Kebbe Media: Al Safa market research and Jayak client audit</li></ul></section>
+<footer>Kebbe Media · دليل إطلاق جايك في حي الصفا · 29 نوفمبر 2026</footer></main></div></div>
+<div class="lang-view" id="view-en" lang="en" dir="ltr" hidden><div class="shell">
+<nav class="toc" aria-label="Contents"><button type="button" class="lang-switch" data-to="ar" lang="ar">العربية</button><div class="toc-label">Contents</div><ol>
+<li><a href="#en-summary"><span>01</span>Summary</a></li>
+<li><a href="#en-research"><span>02</span>What the research says</a></li>
+<li><a href="#en-approach"><span>03</span>Launch approach</a></li>
+<li><a href="#en-teasers"><span>04</span>Teaser campaign</a></li>
+<li><a href="#en-platforms"><span>05</span>Platforms</a></li>
+<li><a href="#en-printables"><span>06</span>Printables</a></li>
+<li><a href="#en-calendar"><span>07</span>Launch calendar</a></li>
+<li><a href="#en-measure"><span>08</span>Measure &amp; risks</a></li>
+<li><a href="#en-sources"><span>09</span>Sources</a></li>
+</ol><div class="toc-meta"><strong>Kebbe Media</strong>Prepared for Jayak<br>29 November 2026</div></nav><main>
+<header class="cover"><div class="eyebrow">Launch playbook · Al Safa, Jeddah</div><h1>How to launch Jayak in Al Safa</h1><p class="lede">The approach, teasers, platforms and printed materials for the pilot, based on research into local app launches, Saudi platforms and municipal rules.</p><p class="byline">Prepared by <b>Kebbe Media</b> for <b>Jayak</b> · 29 November 2026</p><dl class="facts"><div class="fact"><dt>Setup</dt><dd class="num">First 2 weeks</dd></div><div class="fact"><dt>Pilot phase</dt><dd class="num">Months 1–3</dd></div><div class="fact"><dt>Expansion phase</dt><dd class="num">Month 4 onward</dd></div><div class="fact"><dt>Ramadan (expected)</dt><dd class="num">8 Feb 2027</dd></div></dl></header>
+<section id="en-summary"><div class="sec-head"><span class="sec-num">01</span><h2>Summary</h2></div><p class="callout">Set everything up first, prove the model in Al Safa over a 3-month pilot, then take the same playbook to new neighborhoods from month 4.</p><ol class="summary-list"><li><div><b>Three phases.</b>Setup in the first two weeks, the pilot phase in Al Safa for months 1–3, and the expansion phase into new neighborhoods from month 4 onward.</div></li><li><div><b>Baqalas before ads.</b>Sign up and test 8–10 baqalas on Umm Al Qura Street before any paid promotion. A local delivery app has no existing traffic to borrow, so every neighborhood is built shop by shop.</div></li><li><div><b>Launch Al Safa in three zones.</b>During the pilot: Umm Al Qura corridor first, then the west side, then the north. Each zone launches only once enough of its baqalas are live.</div></li><li><div><b>Two-week teaser, then launch week.</b>The teaser plays on the "busy line" and local pride ("Al Safa first"). The launch reveals the app, familiar baqalas and the credit book.</div></li><li><div><b>Ramadan falls in the pilot's third month.</b>Expected to start around 8 February 2027. Grocery spending peaks the week before, so the pilot should be running smoothly by late January.</div></li><li><div><b>Printed materials go inside the baqalas only.</b>Municipalities ban flyers on doors and car windshields. Counter QR stands, bag inserts and in-store stickers are the safe routes.</div></li><li><div><b>Platforms.</b>All accounts are created at setup. During the pilot, Kebbe Media manages Instagram and the ad campaigns; Snapchat and TikTok accounts are created to secure the names. One download page is opened by every QR code.</div></li></ol></section>
+<section id="en-research"><div class="sec-head"><span class="sec-num">02</span><h2>What the research says</h2></div><div class="h3">Local apps grow one neighborhood at a time</div><ul class="list-clean prose"><li>An app that runs on local stores starts cold. It has no existing users to redirect, so demand is built neighborhood by neighborhood, and early winners focused on coverage and reliable service before heavy marketing <span class="src">(Sacra)</span>.</li><li>Nextdoor launched by getting full adoption in one neighborhood, recruiting local leaders in person, and reaching critical mass before expanding <span class="src">(Alexander Jarvis)</span>.</li><li>A lean local grocery delivery launch usually takes 6–12 weeks; signing up stores is what slows it down <span class="src">(Financial Models Lab)</span>.</li></ul><div class="h3">Baqalas already offer what Jayak digitizes</div><ul class="list-clean prose"><li>Baqalas (under 100 m² by regulation) have survived supermarkets partly because they offer buying on credit and free delivery <span class="src">(Al Eqtisadiah)</span>.</li><li>Families running a tab at their local baqala and settling it on payday is a long-standing habit <span class="src">(Arab News)</span>.</li><li>Jayak's website and store listings confirm a "debt book" feature for approved customers. It matches an existing habit rather than asking people to learn a new one.</li></ul><div class="h3">Which platforms reach people in Saudi Arabia</div><div class="table-wrap"><table><thead><tr><th scope="col">Platform</th><th scope="col">Advertising reach</th><th scope="col">Share of population</th></tr></thead><tbody><tr><th scope="row">YouTube</th><td data-label="Advertising reach">27.6 million</td><td data-label="Share of population">78%</td></tr><tr><th scope="row">Snapchat</th><td data-label="Advertising reach">26.6 million</td><td data-label="Share of population">75%</td></tr><tr><th scope="row">Instagram</th><td data-label="Advertising reach">18.3 million</td><td data-label="Share of population">52%</td></tr><tr><th scope="row">Facebook</th><td data-label="Advertising reach">17.6 million</td><td data-label="Share of population">50%</td></tr><tr><th scope="row">X</th><td data-label="Advertising reach">13.5 million</td><td data-label="Share of population">38%</td></tr><tr><th scope="row">TikTok</th><td data-label="Advertising reach">44.8 million (adults 18+, reported differently)</td><td data-label="Share of population">—</td></tr></tbody></table></div><p class="src">DataReportal, Digital 2027: Saudi Arabia (late 2026). Snapchat allows targeting by a radius around a point, and its Snap Map "Promoted Places" format debuted in Saudi Arabia.</p><div class="h3">Timing: Ramadan drives grocery demand</div><div class="stat-row"><div class="stat"><div class="v num">8 Feb 2027</div><div class="l">Expected start of Ramadan (Umm Al-Qura; subject to moon sighting)</div></div><div class="stat"><div class="v num">+74.9%</div><div class="l">Food &amp; beverage spending, week before Ramadan 2025 (SAMA via Arab News)</div></div><div class="stat"><div class="v num">3×</div><div class="l">Careem grocery orders around suhoor, Ramadan 2026 in Saudi Arabia</div></div></div></section>
+<section id="en-approach"><div class="sec-head"><span class="sec-num">03</span><h2>Launch approach for Al Safa</h2></div><div class="h3">Three phases</div><div class="table-wrap"><table><thead><tr><th scope="col">Phase</th><th scope="col">When</th><th scope="col">Goal</th><th scope="col">Main work</th></tr></thead><tbody><tr><th scope="row">Setup</th><td data-label="When">First two weeks</td><td data-label="Goal">Get everything ready</td><td data-label="Main work">Create and set up all accounts (Google, Meta Business, Instagram, Snapchat, TikTok), the ad account and tracking; set up the Al Safa campaign and content style; fix the store listings; build the download page; start signing up Zone A baqalas</td></tr><tr><th scope="row">Pilot phase</th><td data-label="When">Months 1–3</td><td data-label="Goal">Prove the model in Al Safa</td><td data-label="Main work">Seed the baqalas, tease, launch Zone A, open Zones B and C, push before Ramadan; monthly content on Instagram, ad campaigns and a monthly report</td></tr><tr><th scope="row">Expansion phase</th><td data-label="When">Month 4 onward</td><td data-label="Goal">Take the playbook to new neighborhoods</td><td data-label="Main work">Choose the next neighborhood based on pilot results, then repeat the Al Safa steps there; the ad budget for each new neighborhood is agreed at each evaluation cycle</td></tr></tbody></table></div><p class="callout">A zone launches only when it has 3–4 live baqalas with stocked catalogs, working delivery, and staff who know how to accept orders.</p><div class="h3">Three zones</div><p class="note">Planning zones based on the baqala clusters in the Al Safa research. Shops named are examples to approach, not confirmed Jayak partners.</p><div class="zones"><div class="zone"><span class="order">Launches first</span><div class="zl">A</div><b>Umm Al Qura Street corridor</b><p class="note">Mansora Mart, Zad Al Wadeeah, تموينات ناجية الصفا, Alsafa Grocery, Al Jazeera Foodstuffs</p></div><div class="zone"><span class="order">Second</span><div class="zl">B</div><b>West Al Safa, toward Prince Majid Rd</b><p class="note">Baqala Saqr, Safa Mini Market, Khair Almahrousa, Family Supermarket</p></div><div class="zone"><span class="order">Third</span><div class="zl">C</div><b>North Al Safa</b><p class="note">Central Family Supplies and nearby shops</p></div></div><div class="h3">Setup and pilot: five steps in Al Safa</div><ol class="phases"><li data-label="Step 1"><b>Setup (first two weeks)</b>Create and set up all accounts, the ad account and tracking. Fix the store listings and build the download page.</li><li data-label="Step 2"><b>Seed the baqalas</b>Sign up and train Zone A shops. Test orders with friends and family. Capture content of owners, shelves and real deliveries.</li><li data-label="Step 3"><b>Tease</b>Two weeks of teaser content geo-targeted to Al Safa. No app link yet, or a "get notified" link.</li><li data-label="Step 4"><b>Launch</b>Reveal the app in Zone A with the first-order offer. QR stands go live in every partner shop the same day.</li><li data-label="Step 5"><b>Open the remaining zones</b>Open Zones B and C as their baqalas go live. Push hard in the two weeks before Ramadan.</li></ol><p class="prose">In the <b>expansion phase</b>, the same five steps are repeated in each new neighborhood.</p><div class="h3">Two growth levers to decide with Jayak</div><ul class="list-clean prose"><li><b>First-order offer:</b> a trackable code, with a different code per channel so we can see which one works.</li><li><b>Referral offer:</b> "give X, get X" rewards, where both the friend and the person inviting them benefit, get shared more than one-sided rewards. Whether Jayak can fund one depends on its order margins.</li></ul></section>
+<section id="en-teasers"><div class="sec-head"><span class="sec-num">04</span><h2>Teaser campaign</h2></div><p class="prose">Two weeks before launch, mainly short vertical videos and stories, all geo-targeted to Al Safa. Arabic leads in a natural Jeddawi tone; English versions are for expatriate residents.</p><div class="teaser"><div class="tcard"><span class="n">Concept 1</span><h3>The busy line</h3><p class="note">A phone rings out, then a busy tone. Cut to black.</p><p class="ar" lang="ar">طوط… طوط… الخط مشغول؟ قريبًا في الصفا.</p><p class="en" lang="en">Beep… beep… line busy? Coming soon to Al Safa.</p></div><div class="tcard"><span class="n">Concept 2</span><h3>The familiar shop</h3><p class="note">Close-ups of a real Al Safa baqala: the counter, the bread, the owner's hands. Logo only at the end.</p><p class="ar" lang="ar">بقالتك اللي تعرفها… قريب تصير في جوالك.</p><p class="en" lang="en">The baqala you know… soon on your phone.</p></div><div class="tcard"><span class="n">Concept 3</span><h3>Al Safa first</h3><p class="note">Local pride, with street names and landmarks residents recognize.</p><p class="ar" lang="ar">الصفا أول حي في جدة يجرّب جايك.</p><p class="en" lang="en">Al Safa is the first neighborhood in Jeddah to try Jayak.</p></div><div class="tcard"><span class="n">Concept 4</span><h3>The credit book</h3><p class="note">A hand-written tab notebook turns into a phone screen.</p><p class="ar" lang="ar">دفتر البقالة… صار في جوالك.</p><p class="en" lang="en">Your baqala tab, now on your phone.</p></div><div class="tcard"><span class="n">Concept 5</span><h3>Launch reveal</h3><p class="note">The owners from concept 2 hold up the app.</p><p class="ar" lang="ar">خلاص! اطلب من بقالة حيّك بضغطة.</p><p class="en" lang="en">It's here. Order from your neighborhood baqala in one tap.</p></div></div><ul class="list-clean prose"><li><b>Concept 4 depends on Jayak</b> confirming the credit book is live for pilot baqalas and how customers get approved.</li><li><b>Concepts 2 and 5 need owners' consent</b> to appear on camera.</li><li><b>Teasers run on Instagram,</b> which Kebbe Media manages during the pilot, supported by geo-targeted ads.</li><li><b>Avoid "fastest" or "cheapest" claims.</b> The big apps win on those. Our angle is familiarity and trust.</li></ul></section>
+<section id="en-platforms"><div class="sec-head"><span class="sec-num">05</span><h2>Platforms to create</h2></div><div class="table-wrap"><table><thead><tr><th scope="col">Platform</th><th scope="col">Role</th><th scope="col">Phase</th><th scope="col">Who</th></tr></thead><tbody><tr><th scope="row">Instagram</th><td data-label="Role">Main home: launch posts, reels, highlights for “how to order”, “our baqalas” and “credit book”</td><td data-label="Phase">Created at setup; managed in the pilot phase</td><td data-label="Who">Kebbe Media</td></tr><tr><th scope="row">Meta ad account</th><td data-label="Role">Geo-targeted ads for Al Safa</td><td data-label="Phase">Created at setup; run in the pilot phase</td><td data-label="Who">Kebbe Media</td></tr><tr><th scope="row">Snapchat</th><td data-label="Role">Account created to secure the name; strong reach in Saudi Arabia for later use</td><td data-label="Phase">Setup</td><td data-label="Who">Kebbe Media</td></tr><tr><th scope="row">TikTok</th><td data-label="Role">Account created to secure the name</td><td data-label="Phase">Setup</td><td data-label="Who">Kebbe Media</td></tr><tr><th scope="row">Download page</th><td data-label="Role">One page with App Store and Google Play buttons, opened by every QR code; detects iPhone or Android</td><td data-label="Phase">Before launch</td><td data-label="Who">To agree with Jayak</td></tr><tr><th scope="row">App Store &amp; Google Play listings</th><td data-label="Role">Fixes from the client audit: one spelling, Arabic, real screenshots</td><td data-label="Phase">Before launch</td><td data-label="Who">Jayak's developer</td></tr></tbody></table></div><div class="extras"><div class="box"><h3>Handles</h3><p class="note">Register the same handle on every platform once the official spelling is confirmed (Jayk, Jayak or Jayek). Several other apps use "جايك", so a consistent handle and direct links matter more than usual.</p></div><div class="box"><h3>Tracking</h3><p class="note">Use a separate tracked link or code for each channel and each partner baqala's QR stand, to see which shops and channels actually bring in customers.</p></div></div></section>
+<section id="en-printables"><div class="sec-head"><span class="sec-num">06</span><h2>Printables</h2></div><div class="warn"><b>What to avoid</b>No flyers on doors or car windshields, no posters on walls, no leaflets door to door. Municipalities fine the person whose phone number is on the flyer, up to SAR 500 per violation, and residents link flyers on doors with burglary risk.</div><p class="prose">Everything below goes inside or through partner baqalas, with the owner's agreement.</p><div class="table-wrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Suggested size</th><th scope="col">Where it goes</th><th scope="col">Purpose</th></tr></thead><tbody><tr><th scope="row">Counter QR stand</th><td data-label="Suggested size">A5, acrylic or card</td><td data-label="Where it goes">On the counter by the till</td><td data-label="Purpose">Main download point; one tracked QR per shop</td></tr><tr><th scope="row">Bag insert</th><td data-label="Suggested size">A6 (105 × 148 mm)</td><td data-label="Where it goes">Inside every bag handed over or delivered</td><td data-label="Purpose">Reaches existing customers at home</td></tr><tr><th scope="row">Fridge magnet</th><td data-label="Suggested size">About 5 × 7 cm</td><td data-label="Where it goes">Inside delivery bags</td><td data-label="Purpose">Keeps the app on the family fridge; good for the credit book</td></tr><tr><th scope="row">Shelf wobblers</th><td data-label="Suggested size">Small, double-sided</td><td data-label="Where it goes">Busy shelves (bread, water, dairy)</td><td data-label="Purpose">Reminder while people shop</td></tr><tr><th scope="row">Inside-glass sticker</th><td data-label="Suggested size">About 15 × 15 cm</td><td data-label="Where it goes">Inside the shop door or window</td><td data-label="Purpose">Shows the shop is on Jayak; check signage rules for anything outside</td></tr><tr><th scope="row">Staff badge or apron patch</th><td data-label="Suggested size">Badge size</td><td data-label="Where it goes">Baqala staff</td><td data-label="Purpose">Prompts “you can order this on Jayak” conversations</td></tr><tr><th scope="row">Owner leave-behind</th><td data-label="Suggested size">A4, one page</td><td data-label="Where it goes">Baqalas not yet signed up</td><td data-label="Purpose">Explains free setup and how orders work (B2B)</td></tr><tr><th scope="row">Partner certificate</th><td data-label="Suggested size">A4</td><td data-label="Where it goes">Framed in signed-up shops</td><td data-label="Purpose">Shows the shop is a Jayak partner</td></tr></tbody></table></div><div class="box"><h3>Print notes</h3><ul class="list-clean"><li>Bilingual, Arabic first.</li><li>One short message per item, with a large QR code and the first-order code beside it.</li><li>App name in the confirmed spelling only.</li><li>No personal mobile number on anything.</li></ul></div></section>
+<section id="en-calendar"><div class="sec-head"><span class="sec-num">07</span><h2>Launch calendar</h2></div><p class="note">Assumes sign-off by early December 2026. Setup runs in the first two weeks, the pilot phase covers months 1–3, and the expansion phase starts in month 4. Dates move if sign-off or baqala onboarding moves.</p><div class="table-wrap"><table><thead><tr><th scope="col">Weeks</th><th scope="col">Dates (approx.)</th><th scope="col">Phase</th><th scope="col">Main actions</th></tr></thead><tbody><tr><th scope="row">1–2</th><td data-label="Dates (approx.)">6–19 Dec</td><td data-label="Phase"><b>Setup</b></td><td data-label="Main actions">Create and set up all accounts, ad account and tracking; campaign setup and content style; listing fixes; download page; sign up and train Zone A baqalas; capture day; print run</td></tr><tr><th scope="row">3–4</th><td data-label="Dates (approx.)">20 Dec–2 Jan</td><td data-label="Phase"><b>Pilot</b> · Tease</td><td data-label="Main actions">Teaser concepts 1–4 on Instagram with geo-targeted ads in Al Safa; test orders continue</td></tr><tr><th scope="row">5</th><td data-label="Dates (approx.)">3–9 Jan</td><td data-label="Phase"><b>Pilot</b> · Launch Zone A</td><td data-label="Main actions">Reveal video; first-order offer; QR stands and bag inserts live in Zone A shops</td></tr><tr><th scope="row">6–8</th><td data-label="Dates (approx.)">10–30 Jan</td><td data-label="Phase"><b>Pilot</b> · Zones B and C</td><td data-label="Main actions">Open Zones B and C as baqalas go live; owner stories; first benchmark of cost per first order</td></tr><tr><th scope="row">8–9</th><td data-label="Dates (approx.)">24 Jan–7 Feb</td><td data-label="Phase"><b>Pilot</b> · Pre-Ramadan push</td><td data-label="Main actions">Heaviest ad spend of the pilot; “stock up for Ramadan from your baqala” content</td></tr><tr><th scope="row">10–13</th><td data-label="Dates (approx.)">8 Feb–early Mar</td><td data-label="Phase"><b>Pilot</b> · Ramadan</td><td data-label="Main actions">Suhoor and pre-iftar ordering moments; results review; choose the next neighborhood</td></tr><tr><th scope="row">14 onward</th><td data-label="Dates (approx.)">From early Mar</td><td data-label="Phase"><b>Expansion</b></td><td data-label="Main actions">Repeat the five steps in the next neighborhood; ad budget agreed at each evaluation cycle</td></tr></tbody></table></div></section>
+<section id="en-measure"><div class="sec-head"><span class="sec-num">08</span><h2>What to measure, risks and open questions</h2></div><div class="h3">Measure</div><div class="table-wrap"><table><thead><tr><th scope="col">Stage</th><th scope="col">Metric</th></tr></thead><tbody><tr><th scope="row">Baqalas</th><td data-label="Metric">Live baqalas per zone; orders per baqala per week</td></tr><tr><th scope="row">Customers</th><td data-label="Metric">Downloads, first orders and cost per first order, by channel and by baqala QR</td></tr><tr><th scope="row">Retention</th><td data-label="Metric">Share of customers ordering again within 30 days</td></tr><tr><th scope="row">Credit book</th><td data-label="Metric">Customers approved for credit; share of orders paid by credit</td></tr></tbody></table></div><div class="h3">Risks</div><div class="table-wrap"><table><thead><tr><th scope="col">Risk</th><th scope="col">What to do</th></tr></thead><tbody><tr><th scope="row">App problems during launch (still being debugged)</th><td data-label="What to do">Launch only after test orders succeed; pause ads during fixes</td></tr><tr><th scope="row">Not enough live baqalas in a zone</th><td data-label="What to do">Don't advertise a zone until it has 3–4 live shops</td></tr><tr><th scope="row">Placeholder numbers on jayk.biz (500+ stores, 25+ cities)</th><td data-label="What to do">Remove or correct them before launch</td></tr><tr><th scope="row">Three spellings of the name</th><td data-label="What to do">Confirm one before printing or registering handles</td></tr><tr><th scope="row">Customers finding the wrong “جايك” app</th><td data-label="What to do">Always use direct links and QR codes, never “search for us”</td></tr><tr><th scope="row">Flyer and sticker rules</th><td data-label="What to do">Keep printed material inside partner shops</td></tr><tr><th scope="row">Unlicensed influencers</th><td data-label="What to do">Only work with creators who hold a Mawthooq license</td></tr></tbody></table></div><div class="h3">Questions for Jayak</div><ol class="steps"><li><div>What is the official spelling?</div></li><li><div>Which baqalas are already signed up, and which are live?</div></li><li><div>Is the credit book live for pilot baqalas? Who approves customers and sets limits?</div></li><li><div>Can Jayak fund a first-order offer and a referral reward? At what amount?</div></li><li><div>Is baqala onboarding free, as in the brief, or free for 3 months, as on the website?</div></li><li><div>Which neighborhood should come after Al Safa in the expansion phase?</div></li></ol></section>
+<section id="en-sources"><div class="sec-head"><span class="sec-num">09</span><h2>Sources</h2></div><ul class="list-clean prose" lang="en" dir="ltr"><li>DataReportal, Digital 2027: Saudi Arabia (platform ad reach, late 2026)</li><li>Sacra, interview on quick-commerce economics and local seeding</li><li>Alexander Jarvis, “Nextdoor doing things that don't scale”</li><li>Financial Models Lab, hyperlocal grocery delivery launch timeline</li><li>Al Eqtisadiah, on why baqalas survive (credit buying and free delivery)</li><li>Arab News, on families buying on credit from local grocery stores</li><li>Jayak website (jayk.biz) and app store listings</li><li>Wego, Saudi Life Guide and Makkah Live: Ramadan 2027 expected dates</li><li>Arab News (SAMA data): pre-Ramadan consumer spending</li><li>Careem: Ramadan 2026 customer trends in Saudi Arabia</li><li>Okaz and Al Mowaten: municipal ban on marketing leaflets and the SAR 500 fine</li><li>Asharq Al-Awsat, Arab News, Saudipedia, Everything PR: the Mawthooq license</li><li>Snap, MarTech: Snapchat radius targeting and Promoted Places in Saudi Arabia</li><li>Extole, Buildfire, ReferralCandy: double-sided referral programs</li><li>Kebbe Media: Al Safa market research and Jayak client audit</li></ul></section>
+<footer>Kebbe Media · Jayak Al Safa Launch Playbook · 29 November 2026</footer></main></div></div>
+<script>
+(function(){
+  var views = {ar: document.getElementById('view-ar'), en: document.getElementById('view-en')};
+  var current = 'ar';
+
+  function setLang(lang, keepScroll){
+    if (!views[lang]) return;
+    current = lang;
+    views.ar.hidden = lang !== 'ar';
+    views.en.hidden = lang !== 'en';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = lang === 'ar' ? 'دليل إطلاق جايك في حي الصفا' : 'Jayak Al Safa Launch Playbook';
+    try { localStorage.setItem('jayak-playbook-lang', lang); } catch (e) {}
+    if (!keepScroll) window.scrollTo(0, 0);
+    update();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.lang-switch'), function(btn){
+    btn.addEventListener('click', function(){
+      var to = btn.getAttribute('data-to');
+      setLang(to);
+      if (location.hash) { try { history.replaceState(null, '', '#' + to); } catch (e) {} }
+    });
+  });
+
+  function update(){
+    var view = views[current];
+    var links = Array.prototype.slice.call(view.querySelectorAll('.toc a'));
+    var y = window.scrollY + 120, idx = 0;
+    links.forEach(function(a, i){
+      var s = document.getElementById(a.getAttribute('href').slice(1));
+      if (s && s.getBoundingClientRect().top + window.scrollY <= y) idx = i;
+    });
+    if ((window.innerHeight + window.scrollY) >= document.body.scrollHeight - 4) idx = links.length - 1;
+    links.forEach(function(a, i){
+      var on = i === idx;
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', update);
+
+  function fromHash(){
+    var h = (location.hash || '').slice(1);
+    if (h.indexOf('en') === 0) return 'en';
+    if (h.indexOf('ar') === 0) return 'ar';
+    return null;
+  }
+  window.addEventListener('hashchange', function(){
+    var l = fromHash();
+    if (l && l !== current) setLang(l, true);
+  });
+
+  var start = fromHash();
+  if (!start) { try { start = localStorage.getItem('jayak-playbook-lang'); } catch (e) {} }
+  setLang(start === 'en' ? 'en' : 'ar', true);
+})();
+
+</script>
+</body>
+</html>
